@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-navy font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    @apply bg-navy text-slate-100;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .container-custom {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-brand-blue text-white font-semibold rounded-lg
+           hover:bg-brand-blue-dark transition-all duration-200 shadow-md hover:shadow-lg
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-brand-blue
+           text-brand-blue font-semibold rounded-lg hover:bg-brand-blue hover:text-white
+           transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-transparent border border-slate-300
+           text-slate-600 font-medium rounded-lg hover:border-brand-blue hover:text-brand-blue
+           transition-all duration-200 dark:border-slate-600 dark:text-slate-300
+           dark:hover:border-brand-blue dark:hover:text-brand-blue;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-navy dark:text-white mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto text-center mb-12;
+  }
+
+  .skill-tag {
+    @apply px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-brand-blue dark:text-blue-300
+           text-sm font-medium rounded-full border border-blue-100 dark:border-blue-800;
+  }
+
+  .tech-badge {
+    @apply px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300
+           text-xs font-medium rounded-full;
+  }
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navbar transition */
+.navbar-scrolled {
+  @apply shadow-md;
+}
+
+/* Active nav link */
+.nav-link-active {
+  @apply text-brand-blue font-semibold;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-brand-blue to-blue-400 bg-clip-text text-transparent;
+}
+
+/* Focus ring */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand-blue rounded;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-navy-mid;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-blue rounded-full;
+}
+
