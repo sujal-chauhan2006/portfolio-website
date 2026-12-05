@@ -28,7 +28,7 @@ const CONTACT_INFO = [
   {
     icon: MapPin,
     label: 'Location',
-    display: 'India',
+    display: 'Ahmedabad, India',
     href: null,
   },
 ];
@@ -63,11 +63,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding bg-white dark:bg-navy">
+    <section id="contact" className="section-padding bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-4 reveal" ref={ref}>
           <h2 className="section-title">Get In Touch</h2>
-          <div className="w-16 h-1 bg-brand-blue rounded-full mx-auto mb-4" />
+          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
         </div>
         <p className="section-subtitle">
           I&apos;m open to internships, collaborations, and new opportunities. Feel free to reach out —
@@ -76,18 +76,18 @@ export default function Contact() {
 
         <div className="grid md:grid-cols-2 gap-12">
           {/* Contact info */}
-          <div className="space-y-5 reveal">
+          <div className="space-y-4 reveal">
             {CONTACT_INFO.map(({ icon: Icon, label, display, href }) => (
               <div
                 key={label}
-                className="flex items-start gap-4 p-4 rounded-xl border border-slate-100 dark:border-navy-light
-                           bg-white dark:bg-navy-mid hover:border-brand-blue/30 hover:shadow-sm transition-all duration-300"
+                className="flex items-start gap-4 p-4 rounded-lg border border-slate-200 dark:border-slate-800
+                           bg-slate-50/50 dark:bg-navy-mid"
               >
-                <div className="flex-shrink-0 p-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/30">
-                  <Icon size={18} className="text-brand-blue" />
+                <div className="flex-shrink-0 p-2.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <Icon size={18} className="text-brand-blue dark:text-slate-200" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-0.5">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-0.5">
                     {label}
                   </p>
                   {href ? (
@@ -95,12 +95,12 @@ export default function Contact() {
                       href={href}
                       target={href.startsWith('mailto') ? undefined : '_blank'}
                       rel="noopener noreferrer"
-                      className="text-navy dark:text-slate-200 font-medium text-sm hover:text-brand-blue transition-colors duration-200 break-all"
+                      className="text-slate-900 dark:text-slate-200 font-medium text-sm hover:underline break-all"
                     >
                       {display}
                     </a>
                   ) : (
-                    <p className="text-navy dark:text-slate-200 font-medium text-sm">{display}</p>
+                    <p className="text-slate-900 dark:text-slate-200 font-medium text-sm">{display}</p>
                   )}
                 </div>
               </div>
@@ -109,9 +109,9 @@ export default function Contact() {
 
           {/* Contact form */}
           <form onSubmit={handleSubmit} className="space-y-4 reveal" noValidate>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                <label htmlFor="name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Name
                 </label>
                 <input
@@ -122,14 +122,14 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Your name"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-navy-light
-                             bg-white dark:bg-navy-mid text-navy dark:text-white placeholder-slate-400
-                             focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none
+                  className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700
+                             bg-white dark:bg-navy-mid text-slate-900 dark:text-white placeholder-slate-400
+                             focus:border-brand-blue dark:focus:border-slate-400 outline-none
                              transition-colors duration-200 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Email
                 </label>
                 <input
@@ -140,15 +140,15 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="your@email.com"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-navy-light
-                             bg-white dark:bg-navy-mid text-navy dark:text-white placeholder-slate-400
-                             focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none
+                  className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700
+                             bg-white dark:bg-navy-mid text-slate-900 dark:text-white placeholder-slate-400
+                             focus:border-brand-blue dark:focus:border-slate-400 outline-none
                              transition-colors duration-200 text-sm"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+              <label htmlFor="subject" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Subject
               </label>
               <input
@@ -158,14 +158,14 @@ export default function Contact() {
                 value={form.subject}
                 onChange={handleChange}
                 placeholder="What's this about?"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-navy-light
-                           bg-white dark:bg-navy-mid text-navy dark:text-white placeholder-slate-400
-                           focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none
+                className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700
+                           bg-white dark:bg-navy-mid text-slate-900 dark:text-white placeholder-slate-400
+                           focus:border-brand-blue dark:focus:border-slate-400 outline-none
                            transition-colors duration-200 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+              <label htmlFor="message" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Message
               </label>
               <textarea
@@ -176,21 +176,21 @@ export default function Contact() {
                 onChange={handleChange}
                 placeholder="Your message..."
                 required
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-navy-light
-                           bg-white dark:bg-navy-mid text-navy dark:text-white placeholder-slate-400
-                           focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none
+                className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700
+                           bg-white dark:bg-navy-mid text-slate-900 dark:text-white placeholder-slate-400
+                           focus:border-brand-blue dark:focus:border-slate-400 outline-none
                            transition-colors duration-200 text-sm resize-none"
               />
             </div>
 
             {/* Status messages */}
             {status === 'success' && (
-              <div className="flex items-center gap-2 text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-4 py-3 rounded-lg text-sm font-medium">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/20 px-4 py-3 rounded-md text-sm font-medium border border-emerald-200 dark:border-emerald-800">
                 <CheckCircle size={16} /> Message sent successfully!
               </div>
             )}
             {status === 'error' && (
-              <div className="flex items-center gap-2 text-red-600 bg-red-50 dark:bg-red-900/20 px-4 py-3 rounded-lg text-sm font-medium">
+              <div className="flex items-center gap-2 text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/20 px-4 py-3 rounded-md text-sm font-medium border border-red-200 dark:border-red-800">
                 <AlertCircle size={16} /> Failed to send. Please try again.
               </div>
             )}
@@ -201,9 +201,9 @@ export default function Contact() {
               className="w-full btn-primary justify-center disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {status === 'loading' ? (
-                <><Loader2 size={18} className="animate-spin" /> Sending...</>
+                <><Loader2 size={17} className="animate-spin" /> Sending...</>
               ) : (
-                <><Send size={16} /> Send Message</>
+                <><Send size={15} /> Send Message</>
               )}
             </button>
           </form>
@@ -212,4 +212,3 @@ export default function Contact() {
     </section>
   );
 }
-

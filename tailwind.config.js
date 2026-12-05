@@ -9,9 +9,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'brand-blue': '#2563EB',
-        'brand-blue-dark': '#1D4ED8',
-        'brand-blue-light': '#3B82F6',
+        'brand-blue': '#1E3A5F',
+        'brand-blue-dark': '#152A45',
+        'brand-blue-light': '#2B4C7E',
         'navy': '#0F172A',
         'navy-mid': '#1E293B',
         'navy-light': '#334155',
@@ -20,8 +20,8 @@ module.exports = {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-out forwards',
-        'slide-up': 'slideUp 0.6s ease-out forwards',
+        'fade-in': 'fadeIn 0.5s ease-out forwards',
+        'slide-up': 'slideUp 0.5s ease-out forwards',
       },
       keyframes: {
         fadeIn: {
@@ -29,7 +29,7 @@ module.exports = {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
@@ -37,4 +37,3 @@ module.exports = {
   },
   plugins: [],
 };
-

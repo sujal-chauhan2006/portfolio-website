@@ -89,22 +89,22 @@ function ProjectCard({ project }: { project: Project }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="bg-white dark:bg-navy-mid rounded-xl border border-slate-100 dark:border-navy-light
-                        overflow-hidden hover:shadow-lg hover:border-brand-blue/30 transition-all duration-300 group">
+    <article className="bg-white dark:bg-navy-mid rounded-lg border border-slate-200 dark:border-slate-800
+                        overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
       {/* Image */}
-      <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-navy-light">
+      <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800">
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
 
       {/* Content */}
       <div className="p-6">
-        <h3 className="text-lg font-bold text-navy dark:text-white mb-2 group-hover:text-brand-blue transition-colors duration-200">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
           {project.title}
         </h3>
 
@@ -112,8 +112,8 @@ function ProjectCard({ project }: { project: Project }) {
         <button
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className="flex items-center gap-1.5 text-sm text-brand-blue font-medium mb-3
-                     hover:text-brand-blue-dark transition-colors duration-200"
+          className="flex items-center gap-1.5 text-sm text-brand-blue dark:text-slate-300 font-medium mb-3
+                     hover:underline transition-colors duration-200"
         >
           {expanded ? 'Hide Details' : 'View Details'}
           <ChevronDown
@@ -124,22 +124,22 @@ function ProjectCard({ project }: { project: Project }) {
 
         {/* Expandable details */}
         <div
-          className={`overflow-hidden transition-all duration-400 ease-in-out
+          className={`overflow-hidden transition-all duration-300 ease-in-out
             ${expanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
         >
           <div className="pb-4 space-y-3">
-            <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{project.description}</p>
+            <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{project.description}</p>
             <div className="text-sm text-slate-600 dark:text-slate-300 space-y-1">
               <p>
-                <strong className="text-navy dark:text-white">Problem:</strong>{' '}
+                <strong className="text-slate-900 dark:text-white">Problem:</strong>{' '}
                 {project.problem}
               </p>
               <p>
-                <strong className="text-navy dark:text-white">Tech Stack:</strong>{' '}
+                <strong className="text-slate-900 dark:text-white">Tech Stack:</strong>{' '}
                 {project.techStack}
               </p>
               <p>
-                <strong className="text-navy dark:text-white">Key Results:</strong>{' '}
+                <strong className="text-slate-900 dark:text-white">Key Results:</strong>{' '}
                 {project.keyResults}
               </p>
             </div>
@@ -152,13 +152,13 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Links */}
-        <div className="flex gap-3 pt-2 border-t border-slate-100 dark:border-navy-light mt-3">
+        <div className="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 mt-3">
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300
-                       hover:text-brand-blue dark:hover:text-brand-blue transition-colors duration-200"
+                       hover:text-slate-900 dark:hover:text-white transition-colors duration-200"
           >
             <Github size={15} />
             GitHub
@@ -167,8 +167,9 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-semibold text-white bg-brand-blue
-                       px-3 py-1 rounded-lg hover:bg-brand-blue-dark transition-all duration-200"
+            className="flex items-center gap-1.5 text-sm font-medium text-white bg-brand-blue
+                       dark:bg-slate-100 dark:text-slate-900 px-3 py-1.5 rounded-md
+                       hover:bg-brand-blue-dark dark:hover:bg-white transition-colors duration-200"
           >
             <ExternalLink size={13} />
             Live Demo
@@ -183,11 +184,11 @@ export default function Projects() {
   const ref = useScrollReveal();
 
   return (
-    <section id="projects" className="section-padding bg-white dark:bg-navy">
+    <section id="projects" className="section-padding bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-4 reveal" ref={ref}>
           <h2 className="section-title">Featured Projects</h2>
-          <div className="w-16 h-1 bg-brand-blue rounded-full mx-auto mb-4" />
+          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
         </div>
         <p className="section-subtitle">
           End-to-end machine learning projects showcasing regression, classification, and NLP skills.
@@ -204,4 +205,3 @@ export default function Projects() {
     </section>
   );
 }
-

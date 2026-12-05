@@ -52,11 +52,11 @@ export default function Skills() {
   const ref = useScrollReveal();
 
   return (
-    <section id="skills" className="section-padding bg-slate-50 dark:bg-navy-mid">
+    <section id="skills" className="section-padding bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-4 reveal" ref={ref}>
           <h2 className="section-title">Skills</h2>
-          <div className="w-16 h-1 bg-brand-blue rounded-full mx-auto mb-4" />
+          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
         </div>
         <p className="section-subtitle">
           Technologies and tools I use to analyze data, build models, and deploy solutions.
@@ -66,14 +66,14 @@ export default function Skills() {
           {SKILL_CATEGORIES.map(({ icon: Icon, title, skills }) => (
             <div
               key={title}
-              className="reveal bg-white dark:bg-navy rounded-xl border border-slate-100 dark:border-navy-light
-                         p-6 hover:border-brand-blue/40 hover:shadow-md transition-all duration-300"
+              className="reveal bg-white dark:bg-navy-mid rounded-lg border border-slate-200 dark:border-slate-800
+                         p-6 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200"
             >
-              <div className="flex items-center gap-3 mb-5">
-                <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/30">
-                  <Icon size={20} className="text-brand-blue" />
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <Icon size={18} className="text-brand-blue dark:text-slate-200" />
                 </div>
-                <h3 className="font-bold text-navy dark:text-white text-base">{title}</h3>
+                <h3 className="font-semibold text-slate-900 dark:text-white text-base">{title}</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
@@ -89,4 +89,3 @@ export default function Skills() {
     </section>
   );
 }
-
