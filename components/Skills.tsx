@@ -52,11 +52,11 @@ export default function Skills() {
   const ref = useScrollReveal();
 
   return (
-    <section id="skills" className="section-padding bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800">
+    <section id="skills" className="section-padding bg-slate-50 dark:bg-navy border-t border-slate-200/80 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-4 reveal" ref={ref}>
           <h2 className="section-title">Skills</h2>
-          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
+          <div className="w-14 h-1 bg-brand-blue dark:bg-blue-500 rounded-full mx-auto mb-4" />
         </div>
         <p className="section-subtitle">
           Technologies and tools I use to analyze data, build models, and deploy solutions.
@@ -66,12 +66,12 @@ export default function Skills() {
           {SKILL_CATEGORIES.map(({ icon: Icon, title, skills }) => (
             <div
               key={title}
-              className="reveal bg-white dark:bg-navy-mid rounded-lg border border-slate-200 dark:border-slate-800
-                         p-6 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200"
+              className="reveal bg-white dark:bg-navy-mid rounded-xl border border-slate-200 dark:border-slate-800
+                         p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-800 hover:shadow transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <Icon size={18} className="text-brand-blue dark:text-slate-200" />
+                <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/50">
+                  <Icon size={18} className="text-brand-blue dark:text-blue-400" />
                 </div>
                 <h3 className="font-semibold text-slate-900 dark:text-white text-base">{title}</h3>
               </div>

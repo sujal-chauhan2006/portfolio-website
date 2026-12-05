@@ -9,9 +9,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'brand-blue': '#1E3A5F',
-        'brand-blue-dark': '#152A45',
-        'brand-blue-light': '#2B4C7E',
+        'brand-blue': '#1D4ED8',
+        'brand-blue-dark': '#1E40AF',
+        'brand-blue-light': '#3B82F6',
         'navy': '#0F172A',
         'navy-mid': '#1E293B',
         'navy-light': '#334155',

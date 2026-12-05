@@ -89,22 +89,22 @@ function ProjectCard({ project }: { project: Project }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="bg-white dark:bg-navy-mid rounded-lg border border-slate-200 dark:border-slate-800
-                        overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
+    <article className="bg-white dark:bg-navy-mid rounded-xl border border-slate-200 dark:border-slate-800
+                        overflow-hidden shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-800 transition-all duration-200 group">
       {/* Image */}
       <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800">
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          className="object-cover"
+          className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
       </div>
 
       {/* Content */}
       <div className="p-6">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-blue dark:group-hover:text-blue-400 transition-colors duration-200">
           {project.title}
         </h3>
 
@@ -112,7 +112,7 @@ function ProjectCard({ project }: { project: Project }) {
         <button
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className="flex items-center gap-1.5 text-sm text-brand-blue dark:text-slate-300 font-medium mb-3
+          className="flex items-center gap-1.5 text-sm text-brand-blue dark:text-blue-400 font-medium mb-3
                      hover:underline transition-colors duration-200"
         >
           {expanded ? 'Hide Details' : 'View Details'}
@@ -158,7 +158,7 @@ function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300
-                       hover:text-slate-900 dark:hover:text-white transition-colors duration-200"
+                       hover:text-brand-blue dark:hover:text-blue-400 transition-colors duration-200"
           >
             <Github size={15} />
             GitHub
@@ -167,9 +167,9 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-medium text-white bg-brand-blue
-                       dark:bg-slate-100 dark:text-slate-900 px-3 py-1.5 rounded-md
-                       hover:bg-brand-blue-dark dark:hover:bg-white transition-colors duration-200"
+            className="flex items-center gap-1.5 text-sm font-semibold text-white bg-brand-blue
+                       dark:bg-blue-600 px-3.5 py-1.5 rounded-lg
+                       hover:bg-brand-blue-dark dark:hover:bg-blue-500 transition-colors duration-200"
           >
             <ExternalLink size={13} />
             Live Demo
@@ -184,11 +184,11 @@ export default function Projects() {
   const ref = useScrollReveal();
 
   return (
-    <section id="projects" className="section-padding bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800">
+    <section id="projects" className="section-padding bg-white dark:bg-[#0B1120] border-t border-slate-200/80 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-4 reveal" ref={ref}>
           <h2 className="section-title">Featured Projects</h2>
-          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
+          <div className="w-14 h-1 bg-brand-blue dark:bg-blue-500 rounded-full mx-auto mb-4" />
         </div>
         <p className="section-subtitle">
           End-to-end machine learning projects showcasing regression, classification, and NLP skills.

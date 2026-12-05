@@ -25,19 +25,20 @@ export default function Hero() {
     <>
       <section
         id="home"
-        className="min-h-[88vh] flex items-center relative bg-slate-50 dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800 pt-20"
+        className="min-h-[90vh] flex items-center relative bg-gradient-to-b from-slate-50 to-white dark:from-navy dark:to-[#0B1120] border-b border-slate-200/80 dark:border-slate-800 pt-20"
       >
         <div className="container-custom relative py-16 md:py-24">
           <div className="max-w-3xl animate-fade-in">
-            <p className="text-slate-600 dark:text-slate-400 font-medium text-xs uppercase tracking-widest mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/60 text-brand-blue dark:text-blue-300 text-xs font-semibold tracking-wide mb-5">
               Welcome to my portfolio
-            </p>
+            </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
-              Hi, I&apos;m Sujal Chauhan
+              Hi, I&apos;m{' '}
+              <span className="text-brand-blue dark:text-blue-400">Sujal Chauhan</span>
             </h1>
 
-            <h2 className="text-xl md:text-2xl font-semibold text-brand-blue dark:text-slate-300 mb-6">
+            <h2 className="text-xl md:text-2xl font-semibold text-slate-700 dark:text-slate-300 mb-6">
               Aspiring Machine Learning Engineer &nbsp;|&nbsp; MSc AIML Student
             </h2>
 
@@ -81,7 +82,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
                 className="flex items-center gap-2 text-slate-600 dark:text-slate-300
-                           hover:text-slate-900 dark:hover:text-white transition-colors duration-200 font-medium text-sm"
+                           hover:text-brand-blue dark:hover:text-blue-400 transition-colors duration-200 font-medium text-sm"
               >
                 <Github size={18} />
                 GitHub
@@ -93,7 +94,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
                 className="flex items-center gap-2 text-slate-600 dark:text-slate-300
-                           hover:text-slate-900 dark:hover:text-white transition-colors duration-200 font-medium text-sm"
+                           hover:text-brand-blue dark:hover:text-blue-400 transition-colors duration-200 font-medium text-sm"
               >
                 <Linkedin size={18} />
                 LinkedIn
@@ -104,7 +105,7 @@ export default function Hero() {
             <div className="flex flex-wrap gap-10 pt-8 border-t border-slate-200 dark:border-slate-800">
               {STATS.map(({ number, label }) => (
                 <div key={label}>
-                  <div className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{number}</div>
+                  <div className="text-2xl md:text-3xl font-extrabold text-brand-blue dark:text-blue-400">{number}</div>
                   <div className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">
                     {label}
                   </div>
@@ -119,7 +120,7 @@ export default function Hero() {
           onClick={() => scrollTo('#about')}
           aria-label="Scroll to About section"
           className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1
-                     text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors duration-200"
+                     text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 transition-colors duration-200"
         >
           <span className="text-[11px] font-medium tracking-widest uppercase">Scroll</span>
           <ArrowDown size={14} />

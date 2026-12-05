@@ -26,25 +26,25 @@ export default function Education() {
   const ref = useScrollReveal();
 
   return (
-    <section id="education" className="section-padding bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800">
+    <section id="education" className="section-padding bg-slate-50 dark:bg-navy border-t border-slate-200/80 dark:border-slate-800">
       <div className="container-custom">
         <div className="text-center mb-12 reveal" ref={ref}>
           <h2 className="section-title">Education</h2>
-          <div className="w-12 h-0.5 bg-brand-blue dark:bg-slate-500 mx-auto mb-4" />
+          <div className="w-14 h-1 bg-brand-blue dark:bg-blue-500 rounded-full mx-auto mb-4" />
           <p className="text-slate-600 dark:text-slate-400 text-base max-w-2xl mx-auto">
             Academic background in Computer Applications, Artificial Intelligence, and Machine Learning.
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <div className="relative pl-6 border-l-2 border-slate-300 dark:border-slate-700 space-y-8">
+          <div className="relative pl-6 border-l-2 border-blue-200 dark:border-slate-700 space-y-8">
             {EDUCATION.map((item) => (
               <div key={item.degree} className="relative reveal">
-                <div className="absolute -left-[25px] top-1.5 w-3 h-3 rounded-full bg-brand-blue dark:bg-slate-300 border-2 border-white dark:border-[#0F172A]" />
-                <div className="bg-white dark:bg-navy-mid rounded-lg border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                <div className="absolute -left-[25px] top-1.5 w-3 h-3 rounded-full bg-brand-blue dark:bg-blue-400 border-2 border-white dark:border-navy" />
+                <div className="bg-white dark:bg-navy-mid rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-800 transition-colors duration-200">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                     <div className="flex items-start gap-2.5">
-                      <GraduationCap size={20} className="text-brand-blue dark:text-slate-300 mt-0.5 flex-shrink-0" />
+                      <GraduationCap size={20} className="text-brand-blue dark:text-blue-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <h3 className="font-bold text-slate-900 dark:text-white text-lg leading-snug">
                           {item.degree}
@@ -54,11 +54,11 @@ export default function Education() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded">
+                    <span className="text-xs font-semibold text-brand-blue dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/60 px-2.5 py-1 rounded-full">
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-brand-blue dark:text-slate-200 font-semibold text-sm mb-2">
+                  <p className="text-brand-blue dark:text-blue-400 font-semibold text-sm mb-2">
                     {item.highlight}
                   </p>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -73,4 +73,3 @@ export default function Education() {
     </section>
   );
 }
-

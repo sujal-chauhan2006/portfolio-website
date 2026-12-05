@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="text-center sm:text-left">
             <a
               href="#home"
-              className="text-lg font-bold text-white hover:text-slate-300 transition-colors duration-200"
+              className="text-lg font-bold text-white hover:text-blue-400 transition-colors duration-200"
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
               Sujal Chauhan
@@ -26,7 +26,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors duration-200"
+              className="p-2 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-white/5 transition-colors duration-200"
             >
               <Github size={18} />
             </a>
@@ -35,14 +35,14 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors duration-200"
+              className="p-2 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-white/5 transition-colors duration-200"
             >
               <Linkedin size={18} />
             </a>
             <a
               href="mailto:sjchauhan2006@gmail.com"
               aria-label="Email"
-              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors duration-200"
+              className="p-2 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-white/5 transition-colors duration-200"
             >
               <Mail size={18} />
             </a>
@@ -53,7 +53,7 @@ export default function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
             className="flex items-center gap-1.5 text-xs font-medium text-slate-400
-                       hover:text-white transition-colors duration-200"
+                       hover:text-blue-400 transition-colors duration-200"
           >
             <ArrowUp size={14} />
             Back to top
